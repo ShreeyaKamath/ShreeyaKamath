@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 70" role="img" aria-labelledby="t"><title id="t">Press start: open the interactive portfolio</title>
+<rect x="2" y="2" width="416" height="66" rx="10" fill="#0B1933" stroke="#D9C7A5" stroke-width="2"><animate attributeName="stroke-opacity" values="1;.35;1" dur="1.8s" repeatCount="indefinite"/></rect>
+<polygon points="34,22 34,46 54,34" fill="#F1E9DA"><animate attributeName="opacity" calcMode="discrete" values="1;0" keyTimes="0;.5" dur="1.2s" repeatCount="indefinite"/></polygon>
+<text x="72" y="34" font-family="'Courier New',monospace" font-weight="bold" font-size="22" letter-spacing="3" fill="#F1E9DA">PRESS START</text>
+<text x="72" y="54" font-family="'Courier New',monospace" font-size="11" letter-spacing="1.5" fill="#7398BD">OPEN THE INTERACTIVE PORTFOLIO</text></svg>
