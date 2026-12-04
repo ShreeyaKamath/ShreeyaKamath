@@ -19,21 +19,44 @@
 
 I'm passionate about AI and Machine Learning, and curious about what thoughtful technology can make possible. I enjoy experimenting with new ideas, turning them into meaningful projects, and learning through the process of building. My interests span Generative AI, intelligent systems, and software development—but my curiosity is never limited to one field.
 
-## Select a stage
+## Celestial Mission Log
 
-<p align="center">
-  <a href="https://github.com/ShreeyaKamath/Fairness-Preservation-Under-Computational-Budgets-AFGML"><img src="assets/stage-1.svg" alt="Stage 1: Fairness Preservation Under Computational Budgets" width="260"></a>
-  <a href="https://github.com/ShreeyaKamath/MedTrust"><img src="assets/stage-2.svg" alt="Stage 2: MedTrust" width="260"></a>
-  <a href="https://github.com/ShreeyaKamath/FAIRPATH-EDU"><img src="assets/stage-3.svg" alt="Stage 3: FAIRPATH-EDU" width="260"></a>
-  <br>
-  <a href="https://github.com/ShreeyaKamath/ManipalDMS"><img src="assets/stage-4.svg" alt="Stage 4: ManipalDMS" width="260"></a>
-  <a href="https://github.com/ShreeyaKamath/Interactive-Learning-Platform"><img src="assets/stage-5.svg" alt="Stage 5: Interactive Learning Platform" width="260"></a>
-</p>
-
-- [**Fairness Preservation Under Computational Budgets**](https://github.com/ShreeyaKamath/Fairness-Preservation-Under-Computational-Budgets-AFGML) — fairness-aware Bayesian-network inference when computation and evidence are constrained
-- [**MedTrust**](https://github.com/ShreeyaKamath/MedTrust) — a zero-trust, provenance-aware multi-agent framework for clinical decision support
-- [**FAIRPATH-EDU**](https://github.com/ShreeyaKamath/FAIRPATH-EDU) — causal and counterfactual fairness auditing for early student-risk prediction using OULAD
-- [**ManipalDMS**](https://github.com/ShreeyaKamath/ManipalDMS) — a C# and SQL Server document-management application with role-based access and audit logging
-- [**Interactive Learning Platform**](https://github.com/ShreeyaKamath/Interactive-Learning-Platform) — a responsive learning experience with video lessons, quizzes, accessibility, and local progress tracking
+<table>
+  <tr>
+    <td><img src="assets/mission-1.svg" width="88" alt="Bayesian inference network"></td>
+    <td><strong><a href="https://github.com/ShreeyaKamath/Fairness-Preservation-Under-Computational-Budgets-AFGML">Fairness Preservation Under Computational Budgets</a></strong><br>
+      <em>ML fairness research</em><br>
+      Compares fallback policies when Bayesian inference runs out of compute, using UCI Bank Marketing data.<br>
+      <small>Python · Jupyter · Bayesian networks</small></td>
+  </tr>
+  <tr>
+    <td><img src="assets/mission-2.svg" width="88" alt="Source documents linked to an evidence record"></td>
+    <td><strong><a href="https://github.com/ShreeyaKamath/MedTrust">MedTrust</a></strong><br>
+      <em>AI systems research</em><br>
+      Research prototype for tracing evidence and agent outputs in clinical decision support, using synthetic cases.<br>
+      <small>Python · PostgreSQL · Qdrant</small></td>
+  </tr>
+  <tr>
+    <td><img src="assets/mission-3.svg" width="88" alt="Two student-data paths compared against a shared baseline"></td>
+    <td><strong><a href="https://github.com/ShreeyaKamath/FAIRPATH-EDU">FAIRPATH-EDU</a></strong><br>
+      <em>Education ML research</em><br>
+      Audits early student-risk predictions for intersectional and counterfactual fairness using OULAD.<br>
+      <small>Python · scikit-learn · Fairlearn</small></td>
+  </tr>
+  <tr>
+    <td><img src="assets/mission-4.svg" width="88" alt="Organized document folders connected to a database"></td>
+    <td><strong><a href="https://github.com/ShreeyaKamath/ManipalDMS">ManipalDMS</a></strong><br>
+      <em>Desktop software development</em><br>
+      Windows document management with role-based access, document search, and audit logging.<br>
+      <small>C# · Windows Forms · SQL Server</small></td>
+  </tr>
+  <tr>
+    <td><img src="assets/mission-5.svg" width="88" alt="Video lesson followed by quiz checkpoints"></td>
+    <td><strong><a href="https://github.com/ShreeyaKamath/Interactive-Learning-Platform">Interactive Learning Platform</a></strong><br>
+      <em>Web software development</em><br>
+      Responsive video lessons and quizzes with keyboard navigation and progress saved in the browser.<br>
+      <small>HTML · CSS · JavaScript</small></td>
+  </tr>
+</table>
 
 <p align="center"><em>Stay curious. Build with care. Keep looking beyond the horizon.</em></p>
