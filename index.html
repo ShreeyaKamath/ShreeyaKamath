@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Where Stars Meet The Sea — interactive portfolio of Shreeya Kamath."><meta name="theme-color" content="#050D1B"><title>Where Stars Meet The Sea — Shreeya Kamath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#050D1B;--navy:#0B1933;--sea:#142C50;--silver:#D6E4F2;--ivory:#F1E9DA;--gold:#D9C7A5;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--silver);font:400 1.0625rem/1.65 var(--sans)}
+body.nogl{background:radial-gradient(circle at 80% 20%,#e9f0f5 0 2.4%,rgba(185,211,230,.25) 4.5%,transparent 12%),linear-gradient(var(--ink),var(--navy) 58%,var(--sea) 60%,var(--navy))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#sea{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;touch-action:pan-y}
+body.nogl #sea{display:none}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity .4s}
+main{position:relative;z-index:2;pointer-events:none}
+.ui{pointer-events:auto}
+a{color:var(--ivory)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+#hero{position:relative;min-height:100svh;padding:27vh clamp(1.25rem,6vw,5rem) 6rem;display:flex;flex-direction:column;align-items:flex-start}
+.intro{max-width:44rem;text-shadow:0 2px 28px rgba(6,14,25,.85)}
+h1{margin:0;font:500 clamp(2.5rem,5.4vw,5.4rem)/1 var(--serif);color:var(--ivory);letter-spacing:.005em;max-width:9.5em;text-wrap:balance}
+.name{margin:1.1rem 0 0;font:400 clamp(1.4rem,2.2vw,1.9rem)/1.2 var(--serif);color:var(--silver)}
+.tag{margin:.4rem 0 0;font:italic 400 1.15rem/1.4 var(--serif);color:var(--gold)}
+.interests{margin:1.1rem 0 0;font-size:.95rem;color:rgba(185,211,230,.82);max-width:34rem}
+.row{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;margin-top:1.4rem}
+.btn{font:500 .95rem var(--sans);color:var(--ivory);background:rgba(10,25,43,.55);border:1px solid rgba(217,199,165,.5);border-radius:99px;padding:.55rem 1.2rem;cursor:pointer;backdrop-filter:blur(6px);transition:background .3s,border-color .3s}
+.btn:hover{background:rgba(18,52,77,.75);border-color:var(--gold)}
+.counter img{display:block;height:20px}
+.hint{margin:1rem 0 0;font-size:.9rem;font-style:italic;color:rgba(185,211,230,.7)}
+.index{position:absolute;left:clamp(1.25rem,6vw,5rem);right:5rem;bottom:2rem;display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;font-size:.9rem}
+.index button{all:unset;cursor:pointer;color:rgba(185,211,230,.85);padding:.2rem 0;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.index button:hover,.index button:focus-visible{color:var(--ivory);border-color:var(--gold)}
+#pause{position:fixed;top:1rem;right:1rem;z-index:5}
+#about{pointer-events:none;min-height:100svh;display:flex;align-items:center;padding:20vh clamp(1.25rem,6vw,5rem) 8vh;background:linear-gradient(transparent,rgba(6,14,25,.72) 30%,rgba(6,14,25,.82))}
+#about>div{max-width:36rem}
+h2{margin:0 0 1.2rem;font:500 2.2rem/1.1 var(--serif);color:var(--ivory)}
+#about p{margin:0;font-size:1.12rem;line-height:1.8;color:#d3e2ee}
+footer{pointer-events:none;padding:2rem clamp(1.25rem,6vw,5rem) 5rem;background:rgba(6,14,25,.82)}
+footer p{margin:0;font:italic 400 1.35rem/1.4 var(--serif);color:var(--gold)}
+/* constellations */
+.con{cursor:pointer;pointer-events:none;outline:none}
+.con .hit{pointer-events:all;fill:transparent}
+.con line{stroke:var(--silver);stroke-width:.8;stroke-opacity:.22;transition:stroke-opacity .5s}
+.con circle{fill:var(--ivory);fill-opacity:.82;transition:fill-opacity .4s,r .4s,filter .5s}
+.con .lab{font:italic 400 17px var(--serif);fill:var(--ivory);opacity:0;transition:opacity .4s;text-anchor:middle;paint-order:stroke;stroke:rgba(6,14,25,.7);stroke-width:4px}
+.con{transition:opacity .5s}
+#sky.hov .con:not(.on){opacity:.4}
+.con.on line,.con.sel line{stroke-opacity:.75}
+.con.on circle,.con.sel circle{fill-opacity:1;filter:drop-shadow(0 0 4px rgba(217,199,165,.95)) drop-shadow(0 0 10px rgba(185,211,230,.6))}
+.con.on .lab,.con.sel .lab{opacity:1}
+.con.pulse circle{animation:pl 1.4s ease-in-out 2}
+@keyframes pl{50%{fill-opacity:1;filter:drop-shadow(0 0 7px #fff)}}
+.con .tw{animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{fill-opacity:.45}}
+body.still .con .tw,body.still .con.pulse circle{animation:none}
+@media (prefers-reduced-motion:reduce){.con .tw,.con.pulse circle{animation:none}}
+#hero,#about,footer{padding-left:clamp(1.5rem,9vw,8rem)}
+.index{left:clamp(1.5rem,9vw,8rem);display:block}
+.index summary{cursor:pointer;list-style:none;font-size:.9rem;color:rgba(214,228,242,.75)}
+.index summary::-webkit-details-marker{display:none}
+#index{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;margin-top:.5rem}
+.intro{text-shadow:0 1px 3px rgba(5,13,27,.8),0 2px 28px rgba(5,13,27,.9)}
+.cfail{font-size:.8rem;color:rgba(214,228,242,.55)}
+.con line{stroke-width:.6;stroke-opacity:0}
+.con circle{fill-opacity:.5}
+.con circle.an{fill-opacity:.92}
+#sky.explore .con line{stroke-opacity:.34}
+#sky.explore .con circle{fill-opacity:.8}
+#sky.explore .con .lab{opacity:.7}
+/* panel */
+#panel{position:fixed;z-index:6;right:2rem;top:34vh;width:min(26rem,calc(100vw - 2rem));max-height:60vh;overflow:auto;padding:1.5rem 1.6rem 1.4rem;background:rgba(10,25,43,.74);backdrop-filter:blur(16px);border:1px solid rgba(185,211,230,.22);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.45);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
+#panel.open{opacity:1;transform:none}
+#panel h3{margin:0 2rem .6rem 0;font:500 1.55rem/1.15 var(--serif);color:var(--ivory)}
+#panel p{margin:0 0 1rem;font-size:.98rem;line-height:1.6;color:#cfe0ec}
+#panel ul{list-style:none;margin:0 0 1.2rem;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+#panel li{font-size:.82rem;padding:.15rem .7rem;border:1px solid rgba(185,211,230,.28);border-radius:99px;color:var(--silver)}
+#close{position:absolute;top:.8rem;right:.8rem;width:2.2rem;height:2.2rem;padding:0;font-size:1.3rem;line-height:1}
+@media (max-width:700px){
+#hero{padding-top:33vh}
+#panel{right:.5rem;left:.5rem;width:auto;top:auto;bottom:.5rem;max-height:55vh}
+.index{right:1rem}
+#pause{top:.6rem;right:.6rem}
+}
+</style>
+</head>
+<body>
+<canvas id="sea" aria-hidden="true"></canvas>
+<svg id="sky" aria-label="Project constellations"></svg>
+<button id="pause" class="btn ui" aria-pressed="false">Pause motion</button>
+
+<main>
+<header id="hero">
+  <div class="intro ui">
+    <h1>Where Stars Meet The Sea</h1>
+    <p class="name">Shreeya Kamath</p>
+    <p class="tag">Exploring intelligence, one constellation at a time.</p>
+    <p class="interests">Artificial Intelligence · Machine Learning · Generative AI · Intelligent Systems · Software Development</p>
+    <div class="row">
+      <span class="counter"><img src="https://komarev.com/ghpvc/?username=ShreeyaKamath&amp;label=visitors&amp;color=536d86&amp;style=flat-square" alt="Visitor count" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'cfail',textContent:'visitor counter unavailable right now'}))"></span>
+      <button class="btn" id="explore">Explore constellations</button>
+    </div>
+    <p class="hint">Select a constellation to explore my projects.</p>
+  </div>
+  <nav class="index ui" aria-label="Project index"><details><summary>Project index</summary><div id="index"></div></details></nav>
+</header>
+
+<section id="about" aria-labelledby="ah">
+  <div class="ui">
+    <h2 id="ah">About me</h2>
+    <p>I'm passionate about AI and Machine Learning, and curious about what thoughtful technology can make possible. I enjoy experimenting with new ideas, turning them into meaningful projects, and learning through the process of building. My interests span Generative AI, intelligent systems, and software development—but my curiosity is never limited to one field.</p>
+  </div>
+</section>
+<footer><p class="ui" style="display:inline-block">Stay curious. Build with care. Keep looking beyond the horizon.</p></footer>
+</main>
+
+<aside id="panel" class="ui" role="dialog" aria-modal="false" aria-labelledby="pt" hidden>
+  <button id="close" class="btn" aria-label="Close project panel">×</button>
+  <h3 id="pt"></h3><p id="pd"></p><ul id="ptags"></ul>
+  <a id="pl" target="_blank" rel="noopener">View repository on GitHub</a>
+</aside>
+
+<script id="fs" type="x-shader/x-fragment">
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 R;uniform float T;uniform float mo;uniform vec4 rip[10];
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*noise(p);p=p*2.03+17.;a*=.5;}return s;}
+// star offsets keep every glow (radius .3) inside its own cell, so no cell edge can clip it into a square
+vec3 stars(vec2 q,float cl){
+ vec3 c=vec3(0.);
+ for(int L=0;L<3;L++){
+  float fl=float(L);
+  float dens=.95-fl*.03-cl*.05;
+  vec2 g=q*(30.+fl*42.)+fl*31.;vec2 id=floor(g);vec2 f=fract(g);
+  if(hash(id)>dens){
+   vec2 o=.3+.4*vec2(hash(id+1.3),hash(id+2.7));
+   float d=length(f-o);
+   float b=pow(hash(id+4.1),3.)*.85+.12;
+   float rad=(.035+.06*b)*(1.-fl*.15);
+   float tw=1.;
+   if(hash(id+8.8)>.8)tw=.65+.35*sin(T*(.25+hash(id+5.5)*.7)+hash(id+6.6)*6.283);
+   float s=smoothstep(rad,0.,d)*b;
+   if(b>.7&&L<2)s+=pow(smoothstep(.3,0.,d),3.)*.22*b;
+   vec3 tint=mix(vec3(.78,.88,1.),vec3(.95,.97,1.),hash(id+3.3));
+   if(hash(id+9.9)>.93)tint=vec3(1.,.93,.8);
+   c+=tint*s*tw*1.6;
+  }
+ }
+ return c;
+}
+vec3 moonTex(vec2 d){
+ float r=length(d);float z=sqrt(max(1.-r*r,0.));
+ vec3 n=vec3(d,z);vec3 L=normalize(vec3(-.45,.3,.85));
+ vec2 u=d+vec2(3.1,1.7);
+ float mar=smoothstep(.42,.66,fbm(u*1.9));
+ float alb=.9-.36*mar+(fbm(u*8.)-.5)*.07;
+ for(int i=0;i<3;i++){
+  float s=5.+float(i)*6.5;vec2 g=u*s+float(i)*9.;vec2 id=floor(g),f=fract(g);
+  if(hash(id+float(i))>.45){
+   vec2 c=.25+.5*vec2(hash(id+3.),hash(id+7.));float rr=.14+.22*hash(id+11.);float dd=length(f-c);
+   float k=1./(1.+float(i));
+   alb-=smoothstep(rr,rr*.35,dd)*.13*k;
+   alb+=exp(-pow((dd-rr)/(rr*.2),2.))*.1*k;
+  }
+ }
+ float lit=(.45+.7*pow(clamp(dot(n,L),0.,1.),.8))*(.85+.15*z);
+ return vec3(.9,.94,.98)*alb*lit*1.1;
+}
+vec2 wv(vec2 w,vec2 d,float k,float a,float sp){d=normalize(d);return d*a*k*cos(k*dot(d,w)-sp*T);}
+void main(){
+ vec2 p=gl_FragCoord.xy/R;float asp=R.x/R.y;vec2 q=vec2(p.x*asp,p.y);
+ float h=.40;vec3 col;
+ vec3 top=vec3(.02,.05,.105),sap=vec3(.043,.098,.2),cel=vec3(.078,.173,.314),hz=vec3(.11,.22,.34);
+ vec2 mc=vec2(.80*asp,.80);float mr=.065;
+ if(p.y>=h){
+  float sy=(p.y-h)/(1.-h);
+  col=mix(hz,cel,smoothstep(0.,.25,sy));
+  col=mix(col,sap,smoothstep(.2,.65,sy));
+  col=mix(col,top,smoothstep(.55,1.,sy));
+  col+=vec3(.05,.1,.15)*exp(-sy*10.)*.5;
+  vec2 dm=(q-mc)/mr;float r=length(dm);
+  float perp=dot(q-vec2(.45*asp,.74),vec2(-.5,.866));
+  float mw=exp(-perp*perp*16.)*(.3+.7*fbm(q*5.))*(.4+.6*fbm(q*14.+3.));
+  col+=vec3(.5,.65,.9)*mw*.13;
+  float cl=fbm(q*2.6+7.);
+  float tm=smoothstep(.65,.35,p.x)*smoothstep(.38,.5,p.y)*smoothstep(.78,.68,p.y);
+  col+=stars(q,cl)*(.25+.75*smoothstep(0.,.25,sy))*(1.-.7*tm)*smoothstep(1.7,2.6,r);
+  if(mo>0.){
+   float k=floor(T/13.);float ph=fract(T/13.);
+   if(ph<.07){
+    float lt=ph/.07;vec2 dir=normalize(vec2(.8,-.45));
+    vec2 s0=vec2((.1+.5*hash(vec2(k,1.)))*asp,.62+.3*hash(vec2(k,2.)));
+    vec2 a=q-(s0+dir*lt*.3);float al=dot(a,-dir);
+    float pr=length(a+dir*al);
+    float tr=step(0.,al)*step(al,.12)*exp(-pr*pr*70000.)*pow(1.-al/.12,2.);
+    col+=vec3(.85,.92,1.)*(tr+exp(-dot(a,a)*60000.))*sin(lt*3.14159);
+   }
+  }
+  float ex=max(r-1.,0.);
+  col+=vec3(.5,.66,.95)*(exp(-ex*3.5)*.22+exp(-ex*.8)*.06);
+  if(r<1.)col=mix(col,moonTex(dm),smoothstep(1.,.975,r));
+ }else{
+  float t=h-p.y;
+  float zc=.22/(t+.0025);
+  float xw=(p.x-.5)*asp*zc*2.2;
+  vec2 w=vec2(xw,zc);
+  float hf=exp(-zc*.22);
+  vec2 g=wv(w,vec2(.8,.6),1.1,.11,.6)+wv(w,vec2(-.5,.85),1.7,.07,.8)+wv(w,vec2(.3,-.95),2.9,.05,1.)
+   +(wv(w,vec2(-.7,-.7),5.1,.03,1.3)+wv(w,vec2(.9,-.4),8.7,.018,1.6))*hf
+   +(vec2(noise(w*3.+T*.2),noise(w*3.+9.-T*.2))-.5)*.05*hf
+   +(vec2(noise(w*9.+T*.4),noise(w*9.+4.-T*.4))-.5)*.07*hf;
+  g*=1.5/(1.+.16*zc);
+  for(int i=0;i<10;i++){
+   vec4 r=rip[i];
+   if(r.w>0.){
+    float a=T-r.z;
+    if(a>0.&&a<5.){
+     vec2 dv=vec2((p.x-r.x)*asp,(p.y-r.y)*3.2);
+     float d=length(dv);float u=d-a*.16;
+     g+=normalize(dv+1e-4)*cos(u*70.)*exp(-u*u*260.)*exp(-a*.9)*r.w*1.2/(1.+d*5.);
+    }
+   }
+  }
+  vec3 n=normalize(vec3(-g.x,1.,-g.y));
+  vec3 v=normalize(vec3(-xw*.15,1.,-zc*.55));
+  float fr=.02+.98*pow(1.-clamp(dot(n,v),0.,1.),5.);
+  float lit=clamp(dot(n,normalize(vec3(.35,.55,.75))),0.,1.);
+  vec3 body=vec3(.035,.105,.17)*(.6+1.3*lit);
+  body+=vec3(.36,.5,.68)*smoothstep(.28,.8,length(g))*.18*(.4+lit);
+  col=mix(body,mix(hz,cel,.3),fr);
+  float dxs=(p.x-.80)*asp+g.x*(.03+t*.3);
+  float wd=.02+t*.26;
+  float fa=noise(vec2(xw*4.,zc*5.-T*.8))*noise(vec2(xw*9.+3.,zc*8.-T*1.1));
+  float fg=smoothstep(.1,.5,fa*2.2+g.y*.5);
+  fg=mix(fg,.5,smoothstep(8.,25.,zc));
+  col+=vec3(.55,.72,.92)*exp(-dxs*dxs/(wd*wd))*(.08+.9*fg)*exp(-t*1.4)*smoothstep(0.,.006,t)*.9;
+  col=mix(col,hz,exp(-t*55.)*.7);
+ }
+ col*=1.-.25*pow(length(p-.5)*1.2,2.);
+ gl_FragColor=vec4(pow(col,vec3(.92)),1.);
+}
+</script>
+
+<script>
+(function(){
+"use strict";
+var P=[
+{name:"Fairness Preservation Under Computational Budgets",short:"Fairness Under Budgets",repo:"https://github.com/ShreeyaKamath/Fairness-Preservation-Under-Computational-Budgets-AFGML",desc:"Fairness-aware Bayesian-network inference when computation and evidence are constrained.",tags:["Bayesian networks","Fairness-aware inference"],
+ pts:[[0,.5],[.25,.12],[.25,.88],[.5,.5],[.75,.2],[.75,.82],[1,.5]],ed:[[0,1],[0,2],[1,3],[2,3],[3,4],[3,5],[4,6],[5,6],[1,4]],b:[.07,.06,.19,.15],m:[.05,.04,.30,.09]},
+{name:"MedTrust",short:"MedTrust",repo:"https://github.com/ShreeyaKamath/MedTrust",desc:"A zero-trust, provenance-aware multi-agent framework for clinical decision support.",tags:["Multi-agent","Zero-trust","Clinical decision support"],
+ pts:[[.5,.5],[.12,.2],[.85,.12],[.92,.7],[.42,.96],[.05,.72]],ed:[[0,1],[0,2],[0,4],[0,5],[2,3],[3,4]],b:[.31,.05,.17,.15],m:[.38,.03,.28,.08]},
+{name:"FAIRPATH-EDU",short:"FAIRPATH-EDU",repo:"https://github.com/ShreeyaKamath/FAIRPATH-EDU",desc:"Causal and counterfactual fairness auditing for early student-risk prediction using OULAD.",tags:["Causal fairness","Counterfactual auditing","OULAD"],
+ pts:[[.5,.05],[.5,.5],[.08,.5],[.92,.5],[.08,.85],[.92,.85],[.5,.95]],ed:[[0,1],[2,1],[1,3],[2,4],[3,5],[1,6]],b:[.53,.09,.14,.15],m:[.07,.15,.24,.07]},
+{name:"ManipalDMS",short:"ManipalDMS",repo:"https://github.com/ShreeyaKamath/ManipalDMS",desc:"A C# and SQL Server document-management application with role-based access and audit logging.",tags:["C#","SQL Server","Role-based access","Audit logging"],
+ pts:[[.5,.05],[.2,.4],[.8,.4],[.08,.9],[.35,.9],[.65,.9],[.92,.9]],ed:[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]],b:[.6,.32,.12,.15],m:[.40,.15,.22,.07]},
+{name:"Interactive Learning Platform",short:"Interactive Learning Platform",repo:"https://github.com/ShreeyaKamath/Interactive-Learning-Platform",desc:"A responsive learning experience with video lessons, quizzes, accessibility, and local progress tracking.",tags:["Video lessons","Quizzes","Accessibility","Local progress tracking"],
+ pts:[[0,.92],[.25,.66],[.5,.5],[.72,.24],[1,.06],[.55,.95]],ed:[[0,1],[1,2],[2,3],[3,4],[2,5]],b:[.83,.38,.12,.14],m:[.70,.30,.26,.07]}
+];
+var S=[
+{pts:[[0,.6],[.28,.25],[.5,.7],[.78,.3],[1,.65]],ed:[[0,1],[1,2],[2,3],[3,4],[1,3]],b:[.12,.08,.10,.09],m:[.06,.05,.24,.07]},
+{pts:[[.1,.7],[.4,.45],[.55,.8],[.8,.35],[.95,.65]],ed:[[0,1],[1,2],[1,3],[3,4]],b:[.42,.14,.09,.08],m:[.40,.04,.22,.06]},
+{pts:[[.5,.1],[.5,.55],[.15,.6],[.85,.6],[.5,.95]],ed:[[0,1],[2,1],[1,3],[1,4]],b:[.60,.07,.07,.10],m:[.08,.14,.20,.07]},
+{pts:[[.5,.1],[.2,.5],[.75,.5],[.1,.95],[.4,.95]],ed:[[0,1],[0,2],[1,3],[1,4]],b:[.66,.38,.08,.10],m:[.38,.145,.20,.06]},
+{pts:[[0,.85],[.3,.6],[.55,.5],[.8,.2],[.95,.55]],ed:[[0,1],[1,2],[2,3],[2,4]],b:[.84,.44,.09,.08],m:[.62,.28,.28,.05]}];
+P.forEach(function(p,i){Object.assign(p,S[i])});
+var $=function(s){return document.querySelector(s)};
+var svg=$("#sky"),panel=$("#panel"),idx=$("#index"),origin=null,sel=-1;
+var mq=matchMedia("(prefers-reduced-motion:reduce)");
+var mo=mq.matches?0:1,dirty=true;
+
+/* index (secondary nav) */
+P.forEach(function(p,i){var b=document.createElement("button");b.textContent=p.short;b.onclick=function(){open(i,b)};idx.appendChild(b)});
+
+/* constellations */
+function build(){
+ var W=innerWidth,H=innerHeight,m=W<700,s="";
+ svg.setAttribute("viewBox","0 0 "+W+" "+H);
+ P.forEach(function(p,i){
+  var b=m?p.m:p.b,x=b[0]*W,y=b[1]*H,w=b[2]*W,h=b[3]*H;
+  var pt=p.pts.map(function(a){return[x+a[0]*w,y+a[1]*h]});
+  s+='<g class="con'+(i===sel?" sel":"")+'" data-i="'+i+'" tabindex="0" role="button" aria-label="'+p.name+' — open project"><rect class="hit" x="'+(x-14)+'" y="'+(y-14)+'" width="'+(w+28)+'" height="'+(h+40)+'"/>';
+  p.ed.forEach(function(e){s+='<line x1="'+pt[e[0]][0]+'" y1="'+pt[e[0]][1]+'" x2="'+pt[e[1]][0]+'" y2="'+pt[e[1]][1]+'"/>'});
+  pt.forEach(function(a,j){var r=j===0?2.5:1.3;s+='<circle class="'+(j===0?'an':'tw')+'"'+(j?' style="animation-delay:-'+(j*1.3+i)+'s"':'')+' cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'"/>'});
+  s+='<text class="lab" x="'+(x+w/2)+'" y="'+(y+h+22)+'">'+p.short+'</text></g>';
+ });
+ svg.innerHTML=s;
+}
+function on(g,v){if(!g)return;g.classList.toggle("on",v);svg.classList.toggle("hov",v)}
+svg.addEventListener("pointerover",function(e){on(e.target.closest(".con"),true)});
+svg.addEventListener("pointerout",function(e){on(e.target.closest(".con"),false)});
+svg.addEventListener("focusin",function(e){on(e.target.closest(".con"),true)});
+svg.addEventListener("focusout",function(e){on(e.target.closest(".con"),false)});
+svg.addEventListener("click",function(e){var g=e.target.closest(".con");if(g)open(+g.dataset.i,g)});
+svg.addEventListener("keydown",function(e){var g=e.target.closest(".con");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();open(+g.dataset.i,g)}});
+var ex=$("#explore");ex.setAttribute("aria-pressed","false");ex.onclick=function(){var v=!svg.classList.contains("explore");svg.classList.toggle("explore",v);ex.setAttribute("aria-pressed",String(v));ex.textContent=v?"Hide constellations":"Explore constellations"};
+
+/* panel */
+function open(i,from){
+ sel=i;origin=from;var p=P[i];
+ svg.querySelectorAll(".con").forEach(function(g){g.classList.toggle("sel",+g.dataset.i===i)});
+ $("#pt").textContent=p.name;$("#pd").textContent=p.desc;$("#pl").href=p.repo;
+ $("#ptags").innerHTML=p.tags.map(function(t){return"<li>"+t+"</li>"}).join("");
+ panel.hidden=false;requestAnimationFrame(function(){panel.classList.add("open");$("#close").focus()});
+}
+function close(){
+ if(panel.hidden)return;sel=-1;panel.classList.remove("open");
+ svg.querySelectorAll(".con").forEach(function(g){g.classList.remove("sel")});
+ setTimeout(function(){panel.hidden=true},320);
+ if(origin&&document.contains(origin))origin.focus();
+}
+$("#close").onclick=close;
+addEventListener("keydown",function(e){
+ if(e.key==="Escape")close();
+ if(e.key==="Tab"&&!panel.hidden&&panel.contains(document.activeElement)){
+  var f=[].slice.call(panel.querySelectorAll("button,a")),a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+  else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+ }
+});
+function fade(){var o=Math.max(0,1-scrollY/(innerHeight*.6));svg.style.opacity=o;svg.style.visibility=o<.03?"hidden":"visible"}
+addEventListener("scroll",fade,{passive:true});
+
+/* pause */
+var pb=$("#pause");
+function setMo(v){mo=v;pb.setAttribute("aria-pressed",String(!v));pb.textContent=v?"Pause motion":"Resume motion";document.body.classList.toggle("still",!v);dirty=true}
+pb.onclick=function(){setMo(mo?0:1)};
+if(!mo)setMo(0);
+
+/* WebGL ocean */
+var cv=$("#sea"),gl=cv.getContext("webgl",{antialias:false,alpha:false,powerPreference:"low-power"});
+var rips=new Float32Array(40),rn=0,T=3,U={},prog,scale=Math.min(devicePixelRatio||1,1.5);
+function size(){
+ cv.width=Math.max(2,Math.round(innerWidth*scale));cv.height=Math.max(2,Math.round(innerHeight*scale));
+ if(gl)gl.viewport(0,0,cv.width,cv.height);dirty=true;
+}
+function rebuild(){build();size();fade()}
+addEventListener("resize",rebuild);
+build();fade();
+if(!gl){document.body.classList.add("nogl")}
+else{
+ var sh=function(t,src){var s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null};
+ var vs=sh(gl.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"),fs=sh(gl.FRAGMENT_SHADER,$("#fs").textContent);
+ if(!vs||!fs){document.body.classList.add("nogl");gl=null}
+ else{
+  prog=gl.createProgram();gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);gl.useProgram(prog);
+  var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var al=gl.getAttribLocation(prog,"a");gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  ["R","T","mo","rip"].forEach(function(n){U[n]=gl.getUniformLocation(prog,n)});
+  size();
+  var last=performance.now(),ema=.016,fc=0;
+  (function loop(now){
+   requestAnimationFrame(loop);
+   var dt=Math.min((now-last)/1000,.05);last=now;
+   if(document.hidden)return;
+   if(mo){T+=dt;ema=ema*.95+dt*.05;if(++fc%90===0&&ema>.027&&scale>.55){scale*=.85;size()}}
+   else if(!dirty)return;
+   dirty=false;
+   gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,T);gl.uniform1f(U.mo,mo);gl.uniform4fv(U.rip,rips);
+   gl.drawArrays(gl.TRIANGLES,0,3);
+  })(last);
+  addEventListener("pagehide",function(){gl.deleteProgram(prog);gl.deleteBuffer(buf);gl.deleteShader(vs);gl.deleteShader(fs)});
+ }
+}
+
+/* cursor ripples: only over open water, never over UI */
+var lx=0,ly=0,lt=0,lr=0;
+function ripple(e,amp){
+ if(!gl||!mo)return;
+ var t=e.target;
+ if(t.closest&&t.closest(".ui"))return;
+ var H=innerHeight;if(e.clientY<H*.6+4)return;
+ rips[rn*4]=e.clientX/innerWidth;rips[rn*4+1]=1-e.clientY/H;rips[rn*4+2]=T;rips[rn*4+3]=amp;
+ rn=(rn+1)%10;
+}
+addEventListener("pointermove",function(e){
+ var n=performance.now(),dt=Math.max(n-lt,1),sp=Math.hypot(e.clientX-lx,e.clientY-ly)/dt;
+ lx=e.clientX;ly=e.clientY;lt=n;
+ if(n-lr<50)return;lr=n;
+ ripple(e,.25+Math.min(sp*.35,.45));
+});
+addEventListener("pointerdown",function(e){ripple(e,1.1)});
+})();
+</script>
+</body>
+</html>
